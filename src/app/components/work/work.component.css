@@ -1,0 +1,27 @@
+.rows{border-top:1px solid var(--line)}
+.row{border-bottom:1px solid var(--line)}
+.rhead{display:grid;grid-template-columns:44px 1fr 150px 90px 28px;gap:16px;align-items:center;
+  padding:22px 4px;cursor:pointer;transition:background .2s;position:relative}
+.rhead:hover{background:var(--hover)}
+.rhead::before{content:'';position:absolute;inset-block:16px;inset-inline-start:0;width:1px;background:var(--lime);
+  opacity:0;transition:opacity .25s}
+.rhead:hover::before,.row.open .rhead::before{opacity:.65}
+.rhead .i{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.rhead .nm{font-size:clamp(17px,2vw,22px);letter-spacing:-.01em}
+.rhead .nm small{display:block;font-size:12px;color:var(--muted);letter-spacing:0;margin-top:4px;font-family:var(--sans)}
+.rhead .st,.rhead .yr{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.rhead .cv{color:var(--muted);transition:transform .3s,color .3s;font-size:14px;text-align:center}
+.row.open .rhead .cv{transform:rotate(45deg);color:var(--lime)}
+
+.rbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s cubic-bezier(.4,0,.2,1)}
+.row.open .rbody{grid-template-rows:1fr}
+.rbody > div{overflow:hidden}
+.rinner{padding:0 4px 28px;padding-inline-start:60px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+.rinner p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.65;max-width:56ch}
+.rinner .lk{display:flex;gap:10px;flex-wrap:wrap}
+
+@media(max-width:720px){
+  .rinner{grid-template-columns:1fr;padding-inline-start:4px}
+  .rhead{grid-template-columns:32px 1fr 28px}
+  .rhead .st,.rhead .yr{display:none}
+}

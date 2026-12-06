@@ -1,0 +1,21 @@
+<section id="about">
+  <div class="wrap">
+    <div class="shead"><span class="n">01</span><h2>{{ i18n.t('about_h') }}</h2></div>
+
+    <div class="about" appReveal>
+      <figure class="frame">
+        <img src="saif.jpg" [alt]="i18n.t('v_name')" width="1080" height="1440" loading="lazy" decoding="async">
+        <figcaption class="tag">{{ i18n.t('photo_tag') }}</figcaption>
+      </figure>
+
+      <dl class="dl">
+        <dt>{{ i18n.t('k_name') }}</dt><dd>{{ i18n.t('v_name') }}</dd>
+        <dt>{{ i18n.t('k_role') }}</dt><dd>{{ i18n.t('v_role') }}<small>{{ i18n.t('v_role_s') }}</small></dd>
+        <dt>{{ i18n.t('k_based') }}</dt><dd>{{ i18n.t('v_based') }}<small>{{ i18n.t('v_based_s') }}</small></dd>
+        <dt>{{ i18n.t('k_edu') }}</dt><dd>{{ i18n.t('v_edu') }}<small>{{ i18n.t('v_edu_s') }}</small></dd>
+        <dt>{{ i18n.t('k_stack') }}</dt><dd>HTML · CSS · JavaScript · TypeScript · Angular<small>{{ i18n.t('v_stack_s') }}</small></dd>
+        <dt>{{ i18n.t('k_status') }}</dt><dd><span class="lime">{{ i18n.t('v_status') }}</span></dd>
+      </dl>
+    </div>
+  </div>
+</section>

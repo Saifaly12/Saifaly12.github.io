@@ -1,0 +1,14 @@
+.loader{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;
+  transition:opacity .34s ease .16s,transform .34s cubic-bezier(.33,0,.2,1)}
+.loader.done{transform:translateY(-18px);opacity:0;pointer-events:none}
+/* the signature and label clear first, so the page never shows through them mid-fade */
+.ld{display:flex;flex-direction:column;align-items:center;gap:clamp(28px,6vh,64px);
+  transition:opacity .24s ease,transform .24s ease}
+.loader.done .ld{opacity:0;transform:translateY(-10px)}
+canvas{display:block}
+.ldbar{position:relative;width:min(340px,62vw);height:1px;background:var(--line)}
+.ldbar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--lime);box-shadow:0 0 12px rgba(var(--glow),.7)}
+.ldrow{display:flex;align-items:center;gap:14px;margin-top:16px;font-family:var(--mono);font-size:12px;
+  letter-spacing:.1em;white-space:nowrap}
+.ldrow b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums;min-width:4ch;text-align:right}
+.ldrow span{color:var(--muted)}

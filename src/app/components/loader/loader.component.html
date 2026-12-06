@@ -1,0 +1,9 @@
+<div class="loader" [class.done]="done()">
+  <div class="ld">
+    <canvas #sig></canvas>
+    <div>
+      <div class="ldbar"><i [style.width.%]="barWidth()"></i></div>
+      <div class="ldrow"><b>{{ pct() }}</b><span>{{ i18n.t('signing') }}</span></div>
+    </div>
+  </div>
+</div>

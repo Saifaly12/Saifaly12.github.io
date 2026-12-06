@@ -1,0 +1,35 @@
+<section id="work">
+  <div class="wrap">
+    <div class="shead"><span class="n">02</span><h2>{{ i18n.t('work_h') }}</h2></div>
+
+    <div class="rows" appReveal>
+      @for (p of projects; track p.live; let i = $index) {
+        <div class="row" [class.open]="isOpen(i)">
+          <div class="rhead" appMotion role="button" tabindex="0"
+               [attr.aria-expanded]="isOpen(i)"
+               (click)="toggle(i)"
+               (keydown.enter)="toggle(i)"
+               (keydown.space)="toggle(i); $event.preventDefault()">
+            <span class="i">{{ (i + 1).toString().padStart(2, '0') }}</span>
+            <span class="nm">{{ p.name[i18n.lang()] }}<small>{{ p.subtitle[i18n.lang()] }}</small></span>
+            <span class="st">{{ p.stack }}</span>
+            <span class="yr">{{ p.year }}</span>
+            <span class="cv">+</span>
+          </div>
+
+          <div class="rbody">
+            <div>
+              <div class="rinner">
+                <p>{{ p.description[i18n.lang()] }}</p>
+                <div class="lk">
+                  <a class="btn" appMotion [href]="p.live" target="_blank" rel="noopener">{{ i18n.t('live') }} ↗</a>
+                  <a class="btn" appMotion [href]="p.repo" target="_blank" rel="noopener">{{ i18n.t('source') }} ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

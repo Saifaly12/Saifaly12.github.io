@@ -1,0 +1,46 @@
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" appMotion (click)="goHome($event)" [attr.aria-label]="i18n.t('brand')">
+      <span class="logo-word">Saif Ali</span>
+    </a>
+
+    <nav>
+      <a href="#about" appMotion>{{ i18n.t('nav_about') }}</a>
+      <a href="#work" appMotion>{{ i18n.t('nav_work') }}</a>
+      <a href="#contact" appMotion>{{ i18n.t('nav_contact') }}</a>
+      <a href="https://github.com/Saifaly12" target="_blank" rel="noopener" appMotion>{{ i18n.t('nav_github') }}</a>
+    </nav>
+
+    <div class="tools">
+      <button class="tbtn" id="sound-toggle" type="button" appMotion (click)="toggleSound()"
+              [attr.aria-pressed]="sound.muted() ? 'true' : 'false'"
+              [attr.title]="sound.muted() ? i18n.t('sound_off') : i18n.t('sound_on')">
+        <svg width="14" height="12" viewBox="0 0 14 12" aria-hidden="true">
+          <rect class="b1" x="1" y="3" width="2" height="6" fill="currentColor" rx="1" />
+          <rect class="b2" x="6" y="1" width="2" height="10" fill="currentColor" rx="1" />
+          <rect class="b3" x="11" y="4" width="2" height="4" fill="currentColor" rx="1" />
+        </svg>
+        <span>{{ sound.muted() ? i18n.t('sound_off') : i18n.t('sound_on') }}</span>
+      </button>
+
+      <button class="tbtn" id="theme-toggle" type="button" appMotion (click)="toggleTheme()"
+              [attr.aria-pressed]="theme.theme() === 'light' ? 'true' : 'false'"
+              [attr.title]="theme.theme() === 'light' ? 'Light' : 'Dark'">
+        @if (theme.theme() === 'light') {
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" />
+          </svg>
+        } @else {
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" />
+          </svg>
+        }
+      </button>
+
+      <button class="tbtn" type="button" appMotion (click)="toggleLang()" title="Language">
+        {{ i18n.t('lang_label') }}
+      </button>
+    </div>
+  </div>
+</header>

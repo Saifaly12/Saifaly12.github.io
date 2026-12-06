@@ -1,0 +1,14 @@
+<footer>
+  <div class="wrap frow">
+    <span class="mono">{{ i18n.t('foot_l') }}</span>
+    <div class="right">
+      <span class="mono">{{ i18n.t('foot_r') }}</span>
+      <button class="totop" type="button" appMotion (click)="toTop()"
+              [attr.aria-label]="i18n.t('back_top')" [attr.title]="i18n.t('back_top')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 19V5M5 12l7-7 7 7" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</footer>
