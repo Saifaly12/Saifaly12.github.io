@@ -1,14 +1,9 @@
 <div class="loader" [class.done]="done()">
   <div class="ld">
     <canvas #sig></canvas>
-    <div class="ldring">
-      <svg class="ring" viewBox="0 0 100 100" role="progressbar" aria-valuemin="0" aria-valuemax="100"
-           [attr.aria-valuenow]="Math.round(barWidth())" aria-label="Loading">
-        <circle class="track" cx="50" cy="50" r="46"></circle>
-        <circle class="fill" cx="50" cy="50" r="46" [style.stroke-dashoffset]="ringOffset()"></circle>
-      </svg>
-      <b class="pct">{{ pct() }}</b>
+    <div>
+      <div class="ldbar"><i [style.width.%]="barWidth()"></i></div>
+      <div class="ldrow"><b>{{ pct() }}</b><span>{{ i18n.t('signing') }}</span></div>
     </div>
-    <span class="ldlabel">{{ i18n.t('signing') }}</span>
   </div>
 </div>
