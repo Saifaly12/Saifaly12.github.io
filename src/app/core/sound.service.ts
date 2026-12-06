@@ -48,8 +48,9 @@ export class SoundService {
       this.master.gain.linearRampToValueAtTime(this.muted() ? 0 : 0.5, this.ctx.currentTime + 1);
 
       // the greeting voice sits on its own level, so the tick's fade-in does not swallow it
+      // the greeting is its own channel: the sound toggle never silences it
       this.voice = this.ctx.createGain();
-      this.voice.gain.value = this.muted() ? 0 : 0.9;
+      this.voice.gain.value = 0.9;
       this.voice.connect(this.ctx.destination);
     }
     // a greeting that was waiting for a gesture plays now
@@ -63,7 +64,6 @@ export class SoundService {
    */
   greet(): void {
     if (this.greetingDone) return;
-    if (this.muted()) { this.finishGreeting(); return; }
     this.greetingWanted = true;
     // try straight away; if the browser holds the context suspended the clip is
     // already queued and starts the moment the first gesture resumes it
@@ -77,7 +77,7 @@ export class SoundService {
     this.finishGreeting();
     void this.loadGreeting()
       .then(buffer => {
-        if (!buffer || !this.voice || this.muted()) return;
+        if (!buffer || !this.voice) return;
         const src = ctx.createBufferSource();
         src.buffer = buffer;
         src.connect(this.voice);
@@ -117,7 +117,6 @@ export class SoundService {
     try { localStorage.setItem(STORE_KEY, muted ? '0' : '1'); } catch { /* ignore */ }
     if (this.ctx && this.master) {
       this.master.gain.setTargetAtTime(muted ? 0 : 0.5, this.ctx.currentTime, 0.05);
-      this.voice?.gain.setTargetAtTime(muted ? 0 : 0.9, this.ctx.currentTime, 0.03);
     }
   }
 

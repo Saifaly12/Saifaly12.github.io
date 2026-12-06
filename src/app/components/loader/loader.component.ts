@@ -192,7 +192,8 @@ export class LoaderComponent implements AfterViewInit, OnDestroy {
       // near-linear, with a soft start and stop: even pen speed in the middle
       const e = 0.12 * u + 0.88 * (u * u * (3 - 2 * u));
       this.draw(e);
-      if (!this.greeted && e >= 0.995) { this.greeted = true; this.sound.greet(); }
+      // the greeting belongs to the end of the loader and fires exactly once
+      if (!this.greeted && u >= 1) { this.greeted = true; this.sound.greet(); }
       this.zone.run(() => {
         this.barWidth.set(e * 100);
         this.pct.set(String(Math.round(e * 100)).padStart(3, '0') + '%');
