@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, NgZone, OnDestroy, ViewChild, inject, signal } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, NgZone, OnDestroy, ViewChild, computed, inject, signal } from '@angular/core';
 import { AppStateService } from '../../core/app-state.service';
 import { I18nService } from '../../core/i18n.service';
 import { SoundService } from '../../core/sound.service';
@@ -7,7 +7,7 @@ interface LetterWindow { x0: number; x1: number; }
 
 /**
  * The approved loader: "Saif Ali" in Allura, written left to right while the
- * thin bar and the percentage climb to 100%.
+ * circular progress ring and its percentage climb to 100%.
  *
  * The signature is painted once into an offscreen canvas, then each frame
  * copies the slice left of the moving pen tip onto the visible canvas. That
@@ -29,9 +29,16 @@ export class LoaderComponent implements AfterViewInit, OnDestroy {
   private readonly zone = inject(NgZone);
   private greeted = false;
 
-  readonly pct = signal('000%');
+  readonly pct = signal('0%');
   readonly barWidth = signal(0);
   readonly done = signal(false);
+  /** circumference of the ring's r=46 circle; the arc is drawn by shortening the dash */
+  private static readonly RING_C = 2 * Math.PI * 46;
+  readonly ringOffset = computed(() => {
+    const c = LoaderComponent.RING_C;
+    return c - (c * this.barWidth()) / 100;
+  });
+  protected readonly Math = Math;
 
   private readonly name = ['Saif', 'Ali'];
   private ctx!: CanvasRenderingContext2D;
@@ -196,7 +203,7 @@ export class LoaderComponent implements AfterViewInit, OnDestroy {
       if (!this.greeted && u >= 1) { this.greeted = true; this.sound.greet(); }
       this.zone.run(() => {
         this.barWidth.set(e * 100);
-        this.pct.set(String(Math.round(e * 100)).padStart(3, '0') + '%');
+        this.pct.set(Math.round(e * 100) + '%');
       });
       if (u < 1) {
         this.raf = requestAnimationFrame(step);
