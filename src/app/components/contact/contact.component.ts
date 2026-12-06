@@ -7,8 +7,7 @@ import { SOCIALS } from '../../core/i18n.data';
   selector: 'app-contact',
   standalone: true,
   imports: [MotionDirective],
-  templateUrl: './contact.component.html',
-  styleUrl: './contact.component.css'
+  templateUrl: './contact.component.html'
 })
 export class ContactComponent {
   readonly i18n = inject(I18nService);

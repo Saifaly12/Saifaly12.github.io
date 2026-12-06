@@ -17,8 +17,7 @@ interface LetterWindow { x0: number; x1: number; }
 @Component({
   selector: 'app-loader',
   standalone: true,
-  templateUrl: './loader.component.html',
-  styleUrl: './loader.component.css'
+  templateUrl: './loader.component.html'
 })
 export class LoaderComponent implements AfterViewInit, OnDestroy {
   @ViewChild('sig', { static: true }) sigRef!: ElementRef<HTMLCanvasElement>;

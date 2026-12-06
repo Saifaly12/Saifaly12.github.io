@@ -6,8 +6,7 @@ import { MotionDirective } from '../../core/motion.directive';
   selector: 'app-footer',
   standalone: true,
   imports: [MotionDirective],
-  templateUrl: './footer.component.html',
-  styleUrl: './footer.component.css'
+  templateUrl: './footer.component.html'
 })
 export class FooterComponent {
   readonly i18n = inject(I18nService);

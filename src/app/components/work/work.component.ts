@@ -8,8 +8,7 @@ import { WORK } from '../../core/i18n.data';
   selector: 'app-work',
   standalone: true,
   imports: [MotionDirective, RevealDirective],
-  templateUrl: './work.component.html',
-  styleUrl: './work.component.css'
+  templateUrl: './work.component.html'
 })
 export class WorkComponent {
   readonly i18n = inject(I18nService);

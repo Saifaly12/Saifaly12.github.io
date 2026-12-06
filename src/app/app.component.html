@@ -1,11 +1,11 @@
 <app-stars />
-<div id="prog" [style.width.%]="progress()"></div>
+<div id="prog" class="fixed top-0 start-0 h-[2px] w-0 z-[60] bg-lime [box-shadow:0_0_12px_rgba(var(--glow),.55)]" [style.width.%]="progress()"></div>
 <app-loader />
-<app-header />
-<main>
+<app-header class="block sticky top-0 z-20" />
+<main class="relative z-[1]">
   <app-hero />
   <app-about />
   <app-work />
   <app-contact />
 </main>
-<app-footer />
+<app-footer class="relative z-[1]" />

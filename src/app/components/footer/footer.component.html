@@ -1,9 +1,9 @@
-<footer>
-  <div class="wrap frow">
-    <span class="mono">{{ i18n.t('foot_l') }}</span>
-    <div class="right">
-      <span class="mono">{{ i18n.t('foot_r') }}</span>
-      <button class="totop" type="button" appMotion (click)="toTop()"
+<footer class="border-t border-line py-[26px]">
+  <div class="w-[min(1180px,calc(100%-48px))] mx-auto m640:w-[calc(100%-32px)] flex justify-between gap-4 flex-wrap items-center">
+    <span class="font-mono text-[11px] tracking-[.14em] uppercase text-muted ar:font-ar ar:text-[12px] ar:tracking-[0] ar:normal-case">{{ i18n.t('foot_l') }}</span>
+    <div class="flex items-center gap-[18px]">
+      <span class="font-mono text-[11px] tracking-[.14em] uppercase text-muted ar:font-ar ar:text-[12px] ar:tracking-[0] ar:normal-case">{{ i18n.t('foot_r') }}</span>
+      <button class="inline-grid place-items-center w-[38px] h-[38px] border border-line rounded-[50%] text-muted [transition:.22s] relative overflow-hidden hover:text-lime hover:border-[rgba(205,242,90,.55)] hover:bg-lime-soft" type="button" appMotion (click)="toTop()"
               [attr.aria-label]="i18n.t('back_top')" [attr.title]="i18n.t('back_top')">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M12 19V5M5 12l7-7 7 7" />

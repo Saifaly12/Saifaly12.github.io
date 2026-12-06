@@ -8,8 +8,7 @@ import { MotionDirective } from '../../core/motion.directive';
   selector: 'app-header',
   standalone: true,
   imports: [MotionDirective],
-  templateUrl: './header.component.html',
-  styleUrl: './header.component.css'
+  templateUrl: './header.component.html'
 })
 export class HeaderComponent {
   readonly i18n = inject(I18nService);

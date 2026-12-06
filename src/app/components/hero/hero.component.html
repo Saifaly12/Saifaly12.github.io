@@ -1,16 +1,16 @@
-<section class="hero">
-  <div class="wrap">
-    <div class="hgrid">
+<section class="pt-[clamp(64px,11vh,120px)] pb-[clamp(56px,9vh,96px)]">
+  <div class="w-[min(1180px,calc(100%-48px))] mx-auto m640:w-[calc(100%-32px)]">
+    <div class="grid grid-cols-[1.15fr_.85fr] gap-[clamp(32px,5vw,72px)] items-center m900:grid-cols-1 m900:gap-9">
       <div>
-        <div class="mono"><span class="lime">—</span> {{ i18n.t('eyebrow') }}</div>
-        <h1><span>{{ i18n.t('h1a') }}</span><br><span>{{ i18n.t('h1b') }}</span> <em>&nbsp;{{ i18n.t('h1c') }}</em></h1>
-        <p class="lede">{{ i18n.t('lede') }}</p>
-        <div class="cue"><span class="line"></span><span class="mono">{{ i18n.t('scroll') }}</span></div>
+        <div class="font-mono text-[11px] tracking-[.14em] uppercase text-muted ar:font-ar ar:text-[12px] ar:tracking-[0] ar:normal-case"><span class="text-lime">—</span> {{ i18n.t('eyebrow') }}</div>
+        <h1 class="text-[length:clamp(40px,6.4vw,86px)] leading-[.98] tracking-[-.03em] font-semibold m-0 mt-[18px]"><span>{{ i18n.t('h1a') }}</span><br><span>{{ i18n.t('h1b') }}</span> <em class="not-italic text-lime">&nbsp;{{ i18n.t('h1c') }}</em></h1>
+        <p class="text-muted text-[length:clamp(15px,1.5vw,18px)] leading-[1.6] max-w-[44ch] m-0 mt-[22px]">{{ i18n.t('lede') }}</p>
+        <div class="flex items-center gap-[10px] mt-[44px]"><span class="w-[52px] h-px [background:linear-gradient(90deg,var(--lime),transparent)]"></span><span class="font-mono text-[11px] tracking-[.14em] uppercase text-muted ar:font-ar ar:text-[12px] ar:tracking-[0] ar:normal-case [animation:bob_2.4s_ease-in-out_infinite] motion-reduce:[animation:none]">{{ i18n.t('scroll') }}</span></div>
       </div>
 
-      <div class="term">
-        <div class="th"><i></i><i></i><i></i><span>saif&#64;portfolio</span></div>
-        <pre>@for (l of typed(); track $index) {<span class="p">{{ l[0] }}</span> <span class="k">{{ l[1] }}</span>  <span>{{ l[2] }}</span>{{ '\n' }} }<span class="cursor"></span></pre>
+      <div class="bg-term-bg border border-line rounded-lg overflow-hidden [box-shadow:0_24px_60px_-30px_rgba(0,0,0,.9)]">
+        <div class="flex items-center gap-2 px-[14px] py-[11px] border-b border-line"><i class="w-2 h-2 rounded-[50%] bg-[rgba(255,255,255,.16)] first:bg-[rgba(205,242,90,.55)]"></i><i class="w-2 h-2 rounded-[50%] bg-[rgba(255,255,255,.16)] first:bg-[rgba(205,242,90,.55)]"></i><i class="w-2 h-2 rounded-[50%] bg-[rgba(255,255,255,.16)] first:bg-[rgba(205,242,90,.55)]"></i><span class="ms-auto font-mono text-[10px] tracking-[.12em] text-[rgba(238,242,230,.3)]">saif&#64;portfolio</span></div>
+        <pre class="m-0 px-[18px] pt-5 pb-6 font-mono text-[length:clamp(11px,1.15vw,13.5px)] leading-[2] whitespace-pre-wrap min-h-[196px] text-term-ink [direction:ltr] text-left">@for (l of typed(); track $index) {<span class="text-lime">{{ l[0] }}</span> <span class="text-[rgba(238,242,230,.42)]">{{ l[1] }}</span>  <span>{{ l[2] }}</span>{{ '\n' }} }<span class="inline-block w-[7px] h-[14px] bg-lime align-[-2px] [animation:blink_1s_steps(1)_infinite] motion-reduce:[animation:none]"></span></pre>
       </div>
     </div>
   </div>

@@ -18,8 +18,7 @@ import { FooterComponent } from './components/footer/footer.component';
     StarsComponent, LoaderComponent, HeaderComponent,
     HeroComponent, AboutComponent, WorkComponent, ContactComponent, FooterComponent
   ],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  templateUrl: './app.component.html'
 })
 export class AppComponent {
   private readonly state = inject(AppStateService);

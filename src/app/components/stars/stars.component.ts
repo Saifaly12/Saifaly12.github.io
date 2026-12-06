@@ -7,8 +7,7 @@ interface Star { x: number; y: number; z: number; r: number; s: number; lime: bo
 @Component({
   selector: 'app-stars',
   standalone: true,
-  template: '<canvas #canvas></canvas>',
-  styleUrl: './stars.component.css'
+  template: '<canvas #canvas class="fixed inset-0 w-full h-full z-0 pointer-events-none"></canvas>'
 })
 export class StarsComponent implements AfterViewInit, OnDestroy {
   @ViewChild('canvas', { static: true }) canvasRef!: ElementRef<HTMLCanvasElement>;

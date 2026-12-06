@@ -1,29 +1,29 @@
 <section id="work">
-  <div class="wrap">
-    <div class="shead"><span class="n">02</span><h2>{{ i18n.t('work_h') }}</h2></div>
+  <div class="w-[min(1180px,calc(100%-48px))] mx-auto m640:w-[calc(100%-32px)]">
+    <div class="flex items-baseline gap-4 mb-10"><span class="font-mono text-[11px] text-lime tracking-[.14em]">02</span><h2 class="text-[length:clamp(24px,3vw,36px)] tracking-[-.02em] font-semibold m-0">{{ i18n.t('work_h') }}</h2></div>
 
-    <div class="rows" appReveal>
+    <div class="border-t border-line" appReveal>
       @for (p of projects; track p.live; let i = $index) {
-        <div class="row" [class.open]="isOpen(i)">
-          <div class="rhead" appMotion role="button" tabindex="0"
+        <div class="group border-b border-line" [class.open]="isOpen(i)">
+          <div class="grid grid-cols-[44px_1fr_150px_90px_28px] gap-4 items-center px-1 py-[22px] cursor-pointer [transition:background_.2s] relative hover:bg-hover m720:grid-cols-[32px_1fr_28px] before:content-[''] before:absolute before:inset-y-4 before:start-0 before:w-px before:bg-lime before:opacity-0 before:[transition:opacity_.25s] hover:before:opacity-[.65] group-[.open]:before:opacity-[.65]" appMotion role="button" tabindex="0"
                [attr.aria-expanded]="isOpen(i)"
                (click)="toggle(i)"
                (keydown.enter)="toggle(i)"
                (keydown.space)="toggle(i); $event.preventDefault()">
-            <span class="i">{{ (i + 1).toString().padStart(2, '0') }}</span>
-            <span class="nm">{{ p.name[i18n.lang()] }}<small>{{ p.subtitle[i18n.lang()] }}</small></span>
-            <span class="st">{{ p.stack }}</span>
-            <span class="yr">{{ p.year }}</span>
-            <span class="cv">+</span>
+            <span class="font-mono text-[11px] text-muted">{{ (i + 1).toString().padStart(2, '0') }}</span>
+            <span class="text-[length:clamp(17px,2vw,22px)] tracking-[-.01em] ar:tracking-[0]">{{ p.name[i18n.lang()] }}<small class="block text-[12px] text-muted tracking-[0] mt-1 font-sans">{{ p.subtitle[i18n.lang()] }}</small></span>
+            <span class="font-mono text-[10.5px] tracking-[.1em] uppercase text-muted m720:hidden">{{ p.stack }}</span>
+            <span class="font-mono text-[10.5px] tracking-[.1em] uppercase text-muted m720:hidden">{{ p.year }}</span>
+            <span class="text-muted [transition:transform_.3s,color_.3s] text-[14px] text-center group-[.open]:[transform:rotate(45deg)] group-[.open]:text-lime">+</span>
           </div>
 
-          <div class="rbody">
-            <div>
-              <div class="rinner">
-                <p>{{ p.description[i18n.lang()] }}</p>
-                <div class="lk">
-                  <a class="btn" appMotion [href]="p.live" target="_blank" rel="noopener">{{ i18n.t('live') }} ↗</a>
-                  <a class="btn" appMotion [href]="p.repo" target="_blank" rel="noopener">{{ i18n.t('source') }} ↗</a>
+          <div class="grid grid-rows-[0fr] [transition:grid-template-rows_.42s_cubic-bezier(.4,0,.2,1)] group-[.open]:grid-rows-[1fr]">
+            <div class="overflow-hidden">
+              <div class="px-1 pb-7 ps-[60px] grid grid-cols-[1fr_auto] gap-6 [align-items:end] m720:grid-cols-1 m720:ps-1">
+                <p class="m-0 text-muted text-[14.5px] leading-[1.65] max-w-[56ch]">{{ p.description[i18n.lang()] }}</p>
+                <div class="flex gap-[10px] flex-wrap">
+                  <a class="inline-flex items-center gap-2 px-4 py-[10px] border border-line rounded-[99px] font-mono text-[10.5px] tracking-[.12em] uppercase text-ink [transition:.22s] hover:border-lime hover:text-lime hover:bg-lime-soft ar:text-[12px] ar:tracking-[0] ar:normal-case" appMotion [href]="p.live" target="_blank" rel="noopener">{{ i18n.t('live') }} ↗</a>
+                  <a class="inline-flex items-center gap-2 px-4 py-[10px] border border-line rounded-[99px] font-mono text-[10.5px] tracking-[.12em] uppercase text-ink [transition:.22s] hover:border-lime hover:text-lime hover:bg-lime-soft ar:text-[12px] ar:tracking-[0] ar:normal-case" appMotion [href]="p.repo" target="_blank" rel="noopener">{{ i18n.t('source') }} ↗</a>
                 </div>
               </div>
             </div>

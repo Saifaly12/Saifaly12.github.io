@@ -1,29 +1,29 @@
-<header>
-  <div class="wrap bar">
-    <a class="logo" href="#top" appMotion (click)="goHome($event)" [attr.aria-label]="i18n.t('brand')">
-      <span class="logo-word">Saif Ali</span>
+<header class="backdrop-blur-[8px] [background:linear-gradient(var(--bg),var(--bg-fade))]">
+  <div class="w-[min(1180px,calc(100%-48px))] mx-auto m640:w-[calc(100%-32px)] flex items-center justify-between gap-[18px] py-4 border-b border-line m520:gap-2">
+    <a class="inline-flex items-center text-lime [transition:opacity_.2s] hover:opacity-[.78]" href="#top" appMotion (click)="goHome($event)" [attr.aria-label]="i18n.t('brand')">
+      <span class="whitespace-nowrap font-allura text-[30px] leading-none tracking-[.01em] m520:text-[24px]">Saif Ali</span>
     </a>
 
-    <nav>
-      <a href="#about" appMotion>{{ i18n.t('nav_about') }}</a>
-      <a href="#work" appMotion>{{ i18n.t('nav_work') }}</a>
-      <a href="#contact" appMotion>{{ i18n.t('nav_contact') }}</a>
-      <a href="https://github.com/Saifaly12" target="_blank" rel="noopener" appMotion>{{ i18n.t('nav_github') }}</a>
+    <nav class="flex gap-[26px] m860:hidden">
+      <a href="#about" appMotion class="font-mono text-[11px] tracking-[.14em] uppercase text-muted [transition:color_.25s] hover:text-lime">{{ i18n.t('nav_about') }}</a>
+      <a href="#work" appMotion class="font-mono text-[11px] tracking-[.14em] uppercase text-muted [transition:color_.25s] hover:text-lime">{{ i18n.t('nav_work') }}</a>
+      <a href="#contact" appMotion class="font-mono text-[11px] tracking-[.14em] uppercase text-muted [transition:color_.25s] hover:text-lime">{{ i18n.t('nav_contact') }}</a>
+      <a href="https://github.com/Saifaly12" target="_blank" rel="noopener" appMotion class="font-mono text-[11px] tracking-[.14em] uppercase text-muted [transition:color_.25s] hover:text-lime">{{ i18n.t('nav_github') }}</a>
     </nav>
 
-    <div class="tools">
-      <button class="tbtn" id="sound-toggle" type="button" appMotion (click)="toggleSound()"
+    <div class="flex items-center gap-[10px]">
+      <button class="inline-flex items-center gap-2 px-3 py-[7px] border border-line rounded-[99px] font-mono text-[10px] tracking-[.12em] uppercase text-muted [transition:.22s] hover:border-[rgba(205,242,90,.5)] hover:text-ink m520:px-[9px] m520:py-[6px] m520:text-[9px] [&_svg]:block group" id="sound-toggle" type="button" appMotion (click)="toggleSound()"
               [attr.aria-pressed]="sound.muted() ? 'true' : 'false'"
               [attr.title]="sound.muted() ? i18n.t('sound_off') : i18n.t('sound_on')">
         <svg width="14" height="12" viewBox="0 0 14 12" aria-hidden="true">
-          <rect class="b1" x="1" y="3" width="2" height="6" fill="currentColor" rx="1" />
-          <rect class="b2" x="6" y="1" width="2" height="10" fill="currentColor" rx="1" />
-          <rect class="b3" x="11" y="4" width="2" height="4" fill="currentColor" rx="1" />
+          <rect class="[transition:transform_.25s,opacity_.25s] group-aria-pressed:[transform:translateY(3px)_scaleY(.5)]" x="1" y="3" width="2" height="6" fill="currentColor" rx="1" />
+          <rect class="[transition:transform_.25s,opacity_.25s] group-aria-pressed:opacity-25" x="6" y="1" width="2" height="10" fill="currentColor" rx="1" />
+          <rect class="[transition:transform_.25s,opacity_.25s] group-aria-pressed:[transform:translateY(-3px)_scaleY(.5)]" x="11" y="4" width="2" height="4" fill="currentColor" rx="1" />
         </svg>
-        <span>{{ sound.muted() ? i18n.t('sound_off') : i18n.t('sound_on') }}</span>
+        <span class="m520:hidden">{{ sound.muted() ? i18n.t('sound_off') : i18n.t('sound_on') }}</span>
       </button>
 
-      <button class="tbtn" id="theme-toggle" type="button" appMotion (click)="toggleTheme()"
+      <button class="inline-flex items-center gap-2 px-3 py-[7px] border border-line rounded-[99px] font-mono text-[10px] tracking-[.12em] uppercase text-muted [transition:.22s] hover:border-[rgba(205,242,90,.5)] hover:text-ink m520:px-[9px] m520:py-[6px] m520:text-[9px] [&_svg]:block" id="theme-toggle" type="button" appMotion (click)="toggleTheme()"
               [attr.aria-pressed]="theme.theme() === 'light' ? 'true' : 'false'"
               [attr.title]="theme.theme() === 'light' ? 'Light' : 'Dark'">
         @if (theme.theme() === 'light') {
@@ -38,7 +38,7 @@
         }
       </button>
 
-      <button class="tbtn" type="button" appMotion (click)="toggleLang()" title="Language">
+      <button class="inline-flex items-center gap-2 px-3 py-[7px] border border-line rounded-[99px] font-mono text-[10px] tracking-[.12em] uppercase text-muted [transition:.22s] hover:border-[rgba(205,242,90,.5)] hover:text-ink m520:px-[9px] m520:py-[6px] m520:text-[9px] [&_svg]:block" type="button" appMotion (click)="toggleLang()" title="Language">
         {{ i18n.t('lang_label') }}
       </button>
     </div>

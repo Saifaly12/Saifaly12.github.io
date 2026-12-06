@@ -1,20 +1,20 @@
 <section id="about">
-  <div class="wrap">
-    <div class="shead"><span class="n">01</span><h2>{{ i18n.t('about_h') }}</h2></div>
+  <div class="w-[min(1180px,calc(100%-48px))] mx-auto m640:w-[calc(100%-32px)]">
+    <div class="flex items-baseline gap-4 mb-10"><span class="font-mono text-[11px] text-lime tracking-[.14em]">01</span><h2 class="text-[length:clamp(24px,3vw,36px)] tracking-[-.02em] font-semibold m-0">{{ i18n.t('about_h') }}</h2></div>
 
-    <div class="about" appReveal>
-      <figure class="frame">
-        <img src="saif.jpg" [alt]="i18n.t('v_name')" width="1080" height="1440" loading="lazy" decoding="async">
-        <figcaption class="tag">{{ i18n.t('photo_tag') }}</figcaption>
+    <div class="grid grid-cols-[.9fr_1.1fr] gap-[clamp(28px,5vw,72px)] [align-items:start] m900:grid-cols-1" appReveal>
+      <figure class="relative m-0 aspect-[3/4] border border-line overflow-hidden bg-[#0b0d0a] rounded-[10px] after:content-[''] after:absolute after:inset-0 after:pointer-events-none after:rounded-[9px] after:[background:linear-gradient(180deg,transparent_62%,rgba(5,6,5,.42))]">
+        <img class="w-full h-full object-cover block rounded-[9px] [filter:saturate(.92)_contrast(1.03)_brightness(.97)]" src="saif.jpg" [alt]="i18n.t('v_name')" width="1080" height="1440" loading="lazy" decoding="async">
+        <figcaption class="absolute start-[14px] bottom-3 z-[2] font-mono text-[10px] tracking-[.14em] text-[rgba(238,242,230,.7)]">{{ i18n.t('photo_tag') }}</figcaption>
       </figure>
 
-      <dl class="dl">
-        <dt>{{ i18n.t('k_name') }}</dt><dd>{{ i18n.t('v_name') }}</dd>
-        <dt>{{ i18n.t('k_role') }}</dt><dd>{{ i18n.t('v_role') }}<small>{{ i18n.t('v_role_s') }}</small></dd>
-        <dt>{{ i18n.t('k_based') }}</dt><dd>{{ i18n.t('v_based') }}<small>{{ i18n.t('v_based_s') }}</small></dd>
-        <dt>{{ i18n.t('k_edu') }}</dt><dd>{{ i18n.t('v_edu') }}<small>{{ i18n.t('v_edu_s') }}</small></dd>
-        <dt>{{ i18n.t('k_stack') }}</dt><dd>HTML · CSS · JavaScript · TypeScript · Angular<small>{{ i18n.t('v_stack_s') }}</small></dd>
-        <dt>{{ i18n.t('k_status') }}</dt><dd><span class="lime">{{ i18n.t('v_status') }}</span></dd>
+      <dl class="grid grid-cols-[120px_1fr] gap-0 m-0">
+        <dt class="m-0 py-[14px] border-b border-line font-mono text-[10.5px] tracking-[.14em] uppercase text-muted pt-[17px] ar:text-[12px] ar:tracking-[0] ar:normal-case">{{ i18n.t('k_name') }}</dt><dd class="m-0 py-[14px] border-b border-line text-[14px] text-ink">{{ i18n.t('v_name') }}</dd>
+        <dt class="m-0 py-[14px] border-b border-line font-mono text-[10.5px] tracking-[.14em] uppercase text-muted pt-[17px] ar:text-[12px] ar:tracking-[0] ar:normal-case">{{ i18n.t('k_role') }}</dt><dd class="m-0 py-[14px] border-b border-line text-[14px] text-ink">{{ i18n.t('v_role') }}<small class="block text-muted text-[12.5px] mt-[3px]">{{ i18n.t('v_role_s') }}</small></dd>
+        <dt class="m-0 py-[14px] border-b border-line font-mono text-[10.5px] tracking-[.14em] uppercase text-muted pt-[17px] ar:text-[12px] ar:tracking-[0] ar:normal-case">{{ i18n.t('k_based') }}</dt><dd class="m-0 py-[14px] border-b border-line text-[14px] text-ink">{{ i18n.t('v_based') }}<small class="block text-muted text-[12.5px] mt-[3px]">{{ i18n.t('v_based_s') }}</small></dd>
+        <dt class="m-0 py-[14px] border-b border-line font-mono text-[10.5px] tracking-[.14em] uppercase text-muted pt-[17px] ar:text-[12px] ar:tracking-[0] ar:normal-case">{{ i18n.t('k_edu') }}</dt><dd class="m-0 py-[14px] border-b border-line text-[14px] text-ink">{{ i18n.t('v_edu') }}<small class="block text-muted text-[12.5px] mt-[3px]">{{ i18n.t('v_edu_s') }}</small></dd>
+        <dt class="m-0 py-[14px] border-b border-line font-mono text-[10.5px] tracking-[.14em] uppercase text-muted pt-[17px] ar:text-[12px] ar:tracking-[0] ar:normal-case">{{ i18n.t('k_stack') }}</dt><dd class="m-0 py-[14px] border-b border-line text-[14px] text-ink">HTML · CSS · JavaScript · TypeScript · Angular<small class="block text-muted text-[12.5px] mt-[3px]">{{ i18n.t('v_stack_s') }}</small></dd>
+        <dt class="m-0 py-[14px] border-b border-line font-mono text-[10.5px] tracking-[.14em] uppercase text-muted pt-[17px] ar:text-[12px] ar:tracking-[0] ar:normal-case">{{ i18n.t('k_status') }}</dt><dd class="m-0 py-[14px] border-b border-line text-[14px] text-ink"><span class="text-lime">{{ i18n.t('v_status') }}</span></dd>
       </dl>
     </div>
   </div>

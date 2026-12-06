@@ -7,8 +7,7 @@ import { TERMINAL_LINES } from '../../core/i18n.data';
 @Component({
   selector: 'app-hero',
   standalone: true,
-  templateUrl: './hero.component.html',
-  styleUrl: './hero.component.css'
+  templateUrl: './hero.component.html'
 })
 export class HeroComponent implements OnDestroy {
   readonly i18n = inject(I18nService);
