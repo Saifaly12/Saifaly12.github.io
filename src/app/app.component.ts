@@ -46,6 +46,12 @@ export class AppComponent {
 
     // a keypress unlocks sound too, and releases a greeting still waiting for a gesture
     document.addEventListener('keydown', () => this.sound.init(), { passive: true });
+
+    // touch, click and wheel unlock the audio context on browsers that send no
+    // pointerdown (older mobile Safari) and on trackpad scrolling
+    for (const evt of ['touchstart', 'click', 'wheel'] as const) {
+      document.addEventListener(evt, () => this.sound.init(), { passive: true });
+    }
   }
 
   @HostListener('window:scroll')

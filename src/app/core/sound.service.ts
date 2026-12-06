@@ -30,7 +30,10 @@ export class SoundService {
     try { return localStorage.getItem(STORE_KEY) === '0'; } catch { return false; }
   }
 
-  /** Must be called from a user gesture before any sound can play. */
+  /**
+   * Unlocks audio. Called on every gesture, and also straight away by greet(),
+   * because a browser that already trusts the page lets the context run.
+   */
   init(): void {
     if (this.ctx) {
       if (this.ctx.state === 'suspended') void this.ctx.resume();
@@ -49,8 +52,8 @@ export class SoundService {
       this.voice.gain.value = this.muted() ? 0 : 0.9;
       this.voice.connect(this.ctx.destination);
     }
-    // a greeting that was waiting for the first gesture plays now
-    if (this.greetingWanted) this.playGreeting();
+    // a greeting that was waiting for a gesture plays now
+    if (this.greetingWanted && !this.greetingDone) this.playGreeting();
   }
 
   /**
@@ -62,7 +65,10 @@ export class SoundService {
     if (this.greetingDone) return;
     if (this.muted()) { this.finishGreeting(); return; }
     this.greetingWanted = true;
-    if (this.ctx && this.ctx.state === 'running') this.playGreeting();
+    // try straight away; if the browser holds the context suspended the clip is
+    // already queued and starts the moment the first gesture resumes it
+    this.init();
+    if (this.ctx) this.playGreeting();
   }
 
   private playGreeting(): void {
