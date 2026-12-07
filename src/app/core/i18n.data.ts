@@ -101,7 +101,7 @@ export const SOCIALS: Social[] = [
 ];
 
 export const TERMINAL_LINES: string[][] = [
-  ['$', 'whoami', 'saif eldeen ali'],
+  ['$', 'name', 'saif eldeen ali'],
   ['$', 'role', 'front-end developer'],
   ['$', 'stack', 'html · css · js · ts · angular'],
   ['$', 'location', 'mansoura, egypt'],
