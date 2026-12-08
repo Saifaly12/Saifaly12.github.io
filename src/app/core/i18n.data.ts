@@ -55,6 +55,11 @@ export interface Project {
 }
 
 export const WORK: Project[] = [
+  { name: { en: 'FreshCart', ar: 'فريش كارت' }, subtitle: { en: 'E-commerce app', ar: 'متجر إلكتروني' },
+    description: { en: 'A full e-commerce storefront in Angular: home and shop pages, categories, brands and search, product details, a cart and wishlist behind login, and a checkout flow, all on a live REST API with lazy-loaded routes.',
+                   ar: 'متجر إلكتروني كامل بـAngular: الرئيسية والمتجر، الفئات والبراندات والبحث، صفحة المنتج، سلة ومفضلة بعد تسجيل الدخول، وخطوات الشراء، كله على REST API حقيقي مع تحميل الصفحات بشكل متأخر.' },
+    stack: 'Angular · Tailwind', year: '2026', live: 'https://saif-freshcart.vercel.app', repo: 'https://github.com/Saifaly12/freshcart-store' },
+
   { name: { en: '3adasaa — عدسة', ar: 'عدسة' }, subtitle: { en: 'Photography platform', ar: 'موقع تصوير' },
     description: { en: 'A photography site built in TypeScript: gallery browsing, lightbox viewing and a layout that holds up on small screens.',
                    ar: 'موقع تصوير مبني بـTypeScript: تصفح معرض الصور، عرض لايت بوكس، وتصميم ثابت على الشاشات الصغيرة.' },
