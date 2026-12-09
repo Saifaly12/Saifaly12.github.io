@@ -1,9 +1,9 @@
 # Saif Eldeen Ali — portfolio
 
 A single-page portfolio built with Angular 19 (standalone components, no extra UI libraries).
-Dark interface with a light theme, lime accent, a signature loader that writes the name letter
-by letter, a terminal that types itself, a bilingual Arabic/English switch, a click motion on
-every control, and a mechanical gear tick as you scroll.
+Dark interface with a light theme, lime accent, a rocket opening screen you click to launch,
+a terminal that types itself, a bilingual Arabic/English switch, a click motion on every
+control, and a mechanical gear tick as you scroll.
 
 ## Requirements
 
@@ -55,7 +55,7 @@ src/
       reveal.directive.ts    fade-in on scroll
       app-state.service.ts   "loader finished" signal
     components/
-      loader/                canvas signature reveal + progress bar
+      loader/                rocket opening screen (click to launch) + arming bar
       header/                brand, nav, sound toggle, language toggle
       hero/                  name, positioning line, typing terminal
       about/                 photo frame with hover glow + details list
@@ -83,20 +83,24 @@ public/                      favicon and the portrait (served at the site root)
 
 ## Behaviour notes
 
-- The loader writes "Saif Ali" in Allura one letter at a time. The reveal is driven by elapsed
-  time (2.4s), not by frame count, so it plays the same on a slow machine; the progress bar and
-  percentage follow the same clock.
+- The opening screen is a wireframe rocket with faint orbit rings, the arming bar and its
+  percentage, and one line under it: "Click the rocket". The count climbs to 100% in 1.5s and
+  waits there; nothing enters until the rocket is clicked. That click is the gesture browsers
+  require before a page may play sound, so it unlocks the audio, and then the rocket holds a
+  short ignition beat and climbs straight up and out through the top of the screen while the
+  portfolio fades in. The launch is one Web Animations keyframe list in `loader.component.ts`;
+  the rocket art is the inline SVG in `loader.component.html`.
+  `prefers-reduced-motion` skips the flight and opens the page straight away.
 - Theme: dark by default, light theme from the sun/moon button in the header, remembered in
   `localStorage` (`saif-theme`). The terminal keeps a dark surface in both themes so its text
   stays readable.
 - Interface sound is mechanical only: a soft low thump with a short rustle on clicks, and one
   band-passed noise tick per ~26px of scroll. No oscillators anywhere, so there is no pitch,
   melody or musical interval. The mute button silences it all.
-- Greeting: the spoken clip in `src/assets/audio/` plays once, the moment the loader passes
-  99.5%. Browsers block audio until the visitor interacts, so if nothing has been clicked yet
-  it is held and played on the first click, touch or keypress instead. It never replays in the
+- Greeting: the spoken clip in `src/assets/audio/` plays once, on the click that launches the
+  rocket, which is also the gesture that unlocks the audio context. It never replays in the
   same tab session (`sessionStorage` key `saif-greeting`) and it is muted with the rest.
-- Sound starts only after the first click or keypress (browser autoplay rules) and the mute
+- Sound starts on the click that launches the rocket (browser autoplay rules) and the mute
   choice is remembered in `localStorage`.
 - Language choice is remembered in `localStorage` (`saif-lang`) and flips the document to RTL.
 - `prefers-reduced-motion` is respected: typing, star drift, reveal animations, the loader

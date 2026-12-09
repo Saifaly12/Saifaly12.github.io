@@ -96,3 +96,55 @@ html[data-theme="light"]{
 }
 @keyframes blink{50%{opacity:0}}
 @keyframes bob{50%{transform:translateY(4px)}}
+
+/* ---------- opening screen: the rocket ---------- */
+.rocket-stage{position:relative;display:block;will-change:transform}
+.rocket{position:relative;display:block;width:clamp(96px,22vw,148px);padding:0;border:0;background:none;color:var(--lime);
+  cursor:pointer;will-change:transform;filter:drop-shadow(0 0 16px rgba(var(--glow),.28));
+  transition:filter .3s ease;-webkit-tap-highlight-color:transparent}
+.rocket.burning{filter:drop-shadow(0 0 26px rgba(var(--glow),.52))}
+.rocket:disabled{cursor:default}
+.rocket svg{display:block;width:100%;height:auto;overflow:visible}
+.rocket-body{position:relative;display:block;animation:rocket-float 3.8s ease-in-out infinite}
+.rocket.burning .rocket-body{animation:none}
+
+/* the orbit rings live behind the rocket, so they stay on the pad when it leaves */
+.rocket-rings{position:absolute;inset:0;width:100%;height:100%;overflow:visible;color:var(--lime);
+  pointer-events:none;transform-origin:50% 50%;filter:drop-shadow(0 0 12px rgba(var(--glow),.16))}
+.rocket-rings g{transform-box:fill-box;transform-origin:center;animation:rocket-rings 22s linear infinite}
+
+/* the engine plume: drawn at rest length, scaled from the nozzle */
+.plume{opacity:0;transform-box:fill-box;transform-origin:50% 0}
+.plume-soft{filter:blur(2.2px)}
+
+/* the streak behind the nozzle, grown by the speed */
+.trail{position:absolute;left:50%;top:71.5%;width:5px;height:96px;margin-left:-2.5px;pointer-events:none;
+  filter:blur(1.6px);clip-path:polygon(0 0,100% 0,62% 100%,38% 100%);
+  background:linear-gradient(to bottom,rgba(var(--glow),.30),rgba(var(--glow),.10) 40%,transparent 82%);
+  transform-origin:50% 0;transform:scaleY(0);opacity:0}
+
+/* a soft burst of light behind the rocket at ignition */
+.flash{position:absolute;left:50%;top:58%;width:150%;aspect-ratio:1;border-radius:50%;pointer-events:none;opacity:0;
+  transform:translate(-50%,-50%) scale(.55);
+  background:radial-gradient(circle,rgba(var(--glow),.20),rgba(var(--glow),.06) 46%,transparent 68%)}
+
+/* smoke and sparks pushed down and out from the pad */
+.blast{position:absolute;left:50%;top:73%;width:0;height:0;pointer-events:none;filter:blur(1.3px)}
+.shock{position:absolute;left:0;top:0;width:54px;height:54px;margin:-27px 0 0 -27px;border:1px solid currentColor;
+  border-radius:50%;color:var(--lime);opacity:0;will-change:transform,opacity}
+.puff{position:absolute;left:0;top:0;border-radius:50%;opacity:0;will-change:transform,opacity;
+  background:radial-gradient(circle,rgba(var(--glow),.5),rgba(var(--glow),.14) 55%,transparent 72%)}
+.puff.ring{border:1px solid rgba(var(--glow),.55);background:none}
+.puff.spark{background:rgba(var(--glow),.85)}
+
+.rocket-hint{animation:rocket-hint 2.8s ease-in-out infinite}
+.loader-copy{transition:opacity .28s ease}
+.rocket-hint.opacity-0{animation:none}
+@media(prefers-reduced-motion:reduce){
+  .rocket-body,.rocket-rings g,.rocket-hint{animation:none}
+  .plume,.trail,.flash,.blast{display:none}
+}
+
+@keyframes rocket-float{50%{transform:translateY(-7px)}}
+@keyframes rocket-rings{to{transform:rotate(360deg)}}
+@keyframes rocket-hint{50%{opacity:.45}}
