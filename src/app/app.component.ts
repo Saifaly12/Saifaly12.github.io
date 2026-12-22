@@ -4,6 +4,7 @@ import { I18nService } from './core/i18n.service';
 import { SoundService } from './core/sound.service';
 import { StarsComponent } from './components/stars/stars.component';
 import { LoaderComponent } from './components/loader/loader.component';
+import { CvCardComponent } from './components/cv-card/cv-card.component';
 import { HeaderComponent } from './components/header/header.component';
 import { HeroComponent } from './components/hero/hero.component';
 import { AboutComponent } from './components/about/about.component';
@@ -16,7 +17,7 @@ import { FooterComponent } from './components/footer/footer.component';
   standalone: true,
   imports: [
     StarsComponent, LoaderComponent, HeaderComponent,
-    HeroComponent, AboutComponent, WorkComponent, ContactComponent, FooterComponent
+    HeroComponent, AboutComponent, CvCardComponent, WorkComponent, ContactComponent, FooterComponent
   ],
   templateUrl: './app.component.html'
 })
@@ -43,7 +44,7 @@ export class AppComponent {
       this.sound.click();
     }, { passive: true });
 
-    // a keypress unlocks sound too, and releases a greeting still waiting for a gesture
+    // a keypress unlocks sound too
     document.addEventListener('keydown', () => this.sound.init(), { passive: true });
 
     // touch, click and wheel unlock the audio context on browsers that send no
