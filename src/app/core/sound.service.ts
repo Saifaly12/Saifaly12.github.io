@@ -1,17 +1,11 @@
 import { Injectable, signal } from '@angular/core';
 
 const STORE_KEY = 'saif-sound';
-const GREETING_KEY = 'saif-greeting';
-const GREETING_FILES = ['assets/audio/greeting.m4a', 'assets/audio/greeting.mp3'];
 
 /**
  * Mechanical, non-tonal interface sound: a gear tooth clicking as it turns and
  * a soft press thump. All filtered noise, so there is no pitch, melody or
  * musical interval anywhere in it.
- *
- * The one recorded sound is the spoken greeting the site owner chose, played
- * once when the loader finishes. It is not music and it is muted with
- * everything else.
  */
 @Injectable({ providedIn: 'root' })
 export class SoundService {
@@ -19,97 +13,27 @@ export class SoundService {
 
   private ctx: AudioContext | null = null;
   private master: GainNode | null = null;
-  private voice: GainNode | null = null;
   private noise: AudioBuffer | null = null;
   private lastTick = 0;
-  private greetingBuffer: AudioBuffer | null = null;
-  private greetingWanted = false;
-  private greetingDone = this.readGreetingDone();
 
   private readStoredMuted(): boolean {
     try { return localStorage.getItem(STORE_KEY) === '0'; } catch { return false; }
   }
 
-  /**
-   * Unlocks audio. Called on every gesture, and also straight away by greet(),
-   * because a browser that already trusts the page lets the context run.
-   */
+  /** Unlocks audio. Called on every gesture, because a browser only starts sound after one. */
   init(): void {
     if (this.ctx) {
       if (this.ctx.state === 'suspended') void this.ctx.resume();
-    } else {
-      const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-      if (!Ctor) return;
-
-      this.ctx = new Ctor();
-      this.master = this.ctx.createGain();
-      this.master.gain.value = 0;
-      this.master.connect(this.ctx.destination);
-      this.master.gain.linearRampToValueAtTime(this.muted() ? 0 : 0.5, this.ctx.currentTime + 1);
-
-      // the greeting voice sits on its own level, so the tick's fade-in does not swallow it
-      // the greeting is its own channel: the sound toggle never silences it
-      this.voice = this.ctx.createGain();
-      this.voice.gain.value = 0.9;
-      this.voice.connect(this.ctx.destination);
+      return;
     }
-    // a greeting that was waiting for a gesture plays now
-    if (this.greetingWanted && !this.greetingDone) this.playGreeting();
-  }
+    const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!Ctor) return;
 
-  /**
-   * The loader reached 99.5%: play the spoken greeting once per visit.
-   * Browsers block audio before a gesture, so if the context is not running
-   * yet it is held until `init()` runs from the first click, touch or key.
-   */
-  greet(): void {
-    if (this.greetingDone) return;
-    this.greetingWanted = true;
-    // try straight away; if the browser holds the context suspended the clip is
-    // already queued and starts the moment the first gesture resumes it
-    this.init();
-    if (this.ctx) this.playGreeting();
-  }
-
-  private playGreeting(): void {
-    const ctx = this.ctx;
-    if (this.greetingDone || !ctx) return;
-    this.finishGreeting();
-    void this.loadGreeting()
-      .then(buffer => {
-        if (!buffer || !this.voice) return;
-        const src = ctx.createBufferSource();
-        src.buffer = buffer;
-        src.connect(this.voice);
-        src.start();
-      })
-      .catch(() => { /* no greeting if the clip cannot be loaded */ });
-  }
-
-  private async loadGreeting(): Promise<AudioBuffer | null> {
-    const ctx = this.ctx;
-    if (!ctx) return null;
-    if (this.greetingBuffer) return this.greetingBuffer;
-    for (const file of GREETING_FILES) {
-      try {
-        const res = await fetch(file);
-        if (!res.ok) continue;
-        const buffer = await ctx.decodeAudioData(await res.arrayBuffer());
-        this.greetingBuffer = buffer;
-        return buffer;
-      } catch { /* try the next format */ }
-    }
-    return null;
-  }
-
-  private finishGreeting(): void {
-    this.greetingDone = true;
-    this.greetingWanted = false;
-    try { sessionStorage.setItem(GREETING_KEY, '1'); } catch { /* ignore */ }
-  }
-
-  private readGreetingDone(): boolean {
-    try { return sessionStorage.getItem(GREETING_KEY) === '1'; } catch { return false; }
+    this.ctx = new Ctor();
+    this.master = this.ctx.createGain();
+    this.master.gain.value = 0;
+    this.master.connect(this.ctx.destination);
+    this.master.gain.linearRampToValueAtTime(this.muted() ? 0 : 0.5, this.ctx.currentTime + 1);
   }
 
   setMuted(muted: boolean): void {
